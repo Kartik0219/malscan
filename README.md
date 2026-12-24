@@ -5,7 +5,9 @@
 **MITRE ATT&CK:** findings are tagged with the techniques their static indicators point to: T1027 Obfuscated Files or Information and T1027.002 Software Packing (high entropy), T1036.007 Double File Extension and T1036.008 Masquerade File Type (file-type checks), T1055 Process Injection, T1056.001 Keylogging, T1105 Ingress Tool Transfer, T1622 Debugger Evasion and T1059 Command and Scripting Interpreter (suspicious PE imports), and T1059.001 PowerShell with T1105 (starter YARA rule).
 
 A local, on-demand malware scanner. Combines five detection techniques into a
-single verdict per file — entirely offline, no cloud APIs, no telemetry.
+single verdict per file. Works offline by default with no telemetry; the only
+network calls are opt-in: the VirusTotal engine (`--virustotal`) and the AI
+triage command, which sends findings to Claude.
 
 **Live demo:** <https://malscan.onrender.com> — a safe, upload-only public build (the full local dashboard is CLI-only).
 
