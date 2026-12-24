@@ -1,5 +1,9 @@
 # malscan
 
+**What it does:** scans the files you point it at with several engines (hash blocklist, YARA, heuristics and file-type checks, plus an optional ML model) and gives one verdict per file, so a SOC analyst can triage a suspicious download or attachment quickly and see why it was flagged.
+
+**MITRE ATT&CK:** findings are tagged with the techniques their static indicators point to: T1027 Obfuscated Files or Information and T1027.002 Software Packing (high entropy), T1036.007 Double File Extension and T1036.008 Masquerade File Type (file-type checks), T1055 Process Injection, T1056.001 Keylogging, T1105 Ingress Tool Transfer, T1622 Debugger Evasion and T1059 Command and Scripting Interpreter (suspicious PE imports), and T1059.001 PowerShell with T1105 (starter YARA rule).
+
 A local, on-demand malware scanner. Combines five detection techniques into a
 single verdict per file — entirely offline, no cloud APIs, no telemetry.
 
